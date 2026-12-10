@@ -11,6 +11,7 @@ public class ClickMovement : MonoBehaviour
         ClickToMove_3D,
         ClickToMove_2D,
         // WASD_NOT_IMPLEMENTED
+        // commit prueba
     }
 
     [SerializeField] private float velocity = 1.0f;
