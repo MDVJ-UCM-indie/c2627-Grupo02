@@ -16,7 +16,7 @@ public class Interactable : MonoBehaviour
 
     void OnClick()
     {
-        Interact();
+        // Interact();
     }
 
     private void OnMouseEnter()
@@ -33,6 +33,6 @@ public class Interactable : MonoBehaviour
 
     private void OnMouseDown()
     {
-        Interact();
+        // Interact();
     }
 }

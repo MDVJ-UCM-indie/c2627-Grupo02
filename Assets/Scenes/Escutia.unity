@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 111262886}
   - component: {fileID: 111262885}
   - component: {fileID: 111262884}
+  - component: {fileID: 111262889}
   - component: {fileID: 111262883}
   - component: {fileID: 111262888}
   - component: {fileID: 111262887}
@@ -155,11 +156,11 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 1.32, y: 1, z: 1.3}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &111262884
 MeshRenderer:
@@ -264,6 +265,27 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!65 &111262889
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111262882}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &661693068
 GameObject:
   m_ObjectHideFlags: 0
@@ -434,9 +456,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a062b56767a8cb41bb0063d6bafc66c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickMovement
-  velocity: 10
+  walkSpeed: 1
+  runSpeed: 2
   currentMode: 0
   moveAction: {fileID: 8360355717274613450, guid: 20d34b5017cc8904c9251244cf43ae1b, type: 3}
+  runAction: {fileID: 8973506266454762475, guid: 20d34b5017cc8904c9251244cf43ae1b, type: 3}
   MascaraCapa:
     serializedVersion: 2
     m_Bits: 192
@@ -556,7 +580,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2
+  m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1363559643
 GameObject:
