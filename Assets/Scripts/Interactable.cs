@@ -26,7 +26,7 @@ public class Interactable : MonoBehaviour
 
     private void OnMouseExit() => outline.enabled = false;
 
-    protected virtual void Interact()
+    public virtual void Interact()
     {
         outline.OutlineColor = Color.purple;
     }

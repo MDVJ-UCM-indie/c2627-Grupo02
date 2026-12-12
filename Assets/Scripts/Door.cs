@@ -34,7 +34,7 @@ public class Door : Interactable
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    protected override void Interact()
+    public override void Interact()
     {
         if (isLocked)
         {

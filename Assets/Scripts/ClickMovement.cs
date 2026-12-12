@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(SphereCollider))]
 public class ClickMovement : MonoBehaviour
 {
     public enum MovementMode
@@ -28,10 +29,13 @@ public class ClickMovement : MonoBehaviour
     private Vector3 nextPosition;
     private Camera mainCamera;
     private CharacterController _controller;
+    private SphereCollider _sphereCollider;
+    private GameObject interactable;
 
     private void Awake()
     {
         _controller = GetComponent<CharacterController>();
+        _sphereCollider = GetComponent<SphereCollider>();
         mainCamera = Camera.main;
     }
 
@@ -63,6 +67,16 @@ public class ClickMovement : MonoBehaviour
             
             // hit.collider.gameObject.layer; da el numero de la capa para saber que hacer con ella
             // LayerMask.LayerToName(hit.collider.gameObject.layer); da el nombre de la capa
+            if (LayerMask.LayerToName(hit.collider.gameObject.layer) == "Interactuable")
+            {
+                interactable = hit.collider.gameObject;
+                print("Interactuable");
+                // hit.collider.gameObject.transform.position += 1;
+            }
+            else
+            {
+                interactable = null;
+            }
 
 
             switch (currentMode)
@@ -90,6 +104,21 @@ public class ClickMovement : MonoBehaviour
         {
             Vector3 moveTowards = Vector3.MoveTowards(transform.position, nextPosition, velocity * Time.deltaTime);
             _controller.Move(moveTowards - transform.position);
+        }
+
+        // if (interactable)
+        // {
+        //     // OnTriggerEnter
+        // }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        // print(other.gameObject.name);
+        Interactable colision = other.GetComponent<Interactable>(); 
+        if (colision)
+        {
+            colision.Interact();
         }
     }
 }
