@@ -136,3 +136,12 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+# Rider / JetBrains (cada uno tiene su configuración local)
+.idea/
+*.sln.iml
+
+# Claude y apuntes personales
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+APUNTES*.md
