@@ -5,15 +5,10 @@ using UnityEngine.InputSystem;
 
 public class Interactable : MonoBehaviour
 {
-    private enum InteractType
-    {
-        OBJECT,
-        NPC,
-        DOOR
-    }
+    public static bool blockInteraction = false;
+    [SerializeField] public Outline outline;
 
-    [SerializeField] protected Outline outline;
-
+    public Action InteractWithEntity;
     void OnClick()
     {
         Interact();
@@ -21,18 +16,24 @@ public class Interactable : MonoBehaviour
 
     private void OnMouseEnter()
     {
-        outline.enabled = true;
+        if(!blockInteraction)
+            outline.enabled = true;
     }
 
     private void OnMouseExit() => outline.enabled = false;
 
-    protected virtual void Interact()
+    protected void Interact()
     {
+        
         outline.OutlineColor = Color.purple;
     }
 
     private void OnMouseDown()
     {
-        Interact();
+        if (!blockInteraction)
+        {
+            Interact();
+            InteractWithEntity?.Invoke();
+        }
     }
 }
