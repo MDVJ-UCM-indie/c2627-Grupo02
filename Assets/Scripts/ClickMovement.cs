@@ -1,9 +1,8 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(SphereCollider))]
 public class ClickMovement : MonoBehaviour
 {
     public enum MovementMode
@@ -13,13 +12,16 @@ public class ClickMovement : MonoBehaviour
         // WASD_NOT_IMPLEMENTED
     }
 
-    [SerializeField] private float velocity = 1.0f;
+    [SerializeField] private float walkSpeed = 1.0f;
+    [SerializeField] private float runSpeed = 2.0f;
+    private float velocity;
 
     [Header("Mode Selection")] [SerializeField]
     private MovementMode currentMode = MovementMode.ClickToMove_3D;
 
-    [Header("Input Actions")] [SerializeField]
-    private InputActionReference moveAction;
+    [Header("Input Actions")] 
+    [SerializeField] private InputActionReference moveAction;
+    [SerializeField] private InputActionReference runAction;
 
     [Header("LayerMasks")] [SerializeField]
     private LayerMask MascaraCapa;
@@ -28,11 +30,13 @@ public class ClickMovement : MonoBehaviour
     private Vector3 nextPosition;
     private Camera mainCamera;
     private CharacterController _controller;
+    private GameObject interactable;
 
     private void Awake()
     {
         _controller = GetComponent<CharacterController>();
         mainCamera = Camera.main;
+        velocity = walkSpeed;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -44,26 +48,35 @@ public class ClickMovement : MonoBehaviour
     void OnEnable()
     {
         moveAction.action.Enable();
-        moveAction.action.performed += MoveClick;
+        moveAction.action.performed += LeftClick;
+        
+        runAction.action.Enable();
+        runAction.action.performed += RightClick;
     }
 
     private void OnDisable()
     {
-        moveAction.action.performed -= MoveClick;
+        moveAction.action.performed -= LeftClick;
+        
+        runAction.action.performed -= RightClick;
     }
 
-    void MoveClick(InputAction.CallbackContext ctx)
+    void MoveTo()
     {
         Vector2 posicion = Mouse.current.position.ReadValue();
         Ray rayo = mainCamera.ScreenPointToRay(posicion);
 
         if (Physics.Raycast(rayo, out hit, 100, MascaraCapa))
         {
-            //nose como obtener la mascara para hacer el print
-            
-            // hit.collider.gameObject.layer; da el numero de la capa para saber que hacer con ella
-            // LayerMask.LayerToName(hit.collider.gameObject.layer); da el nombre de la capa
-
+            if (LayerMask.LayerToName(hit.collider.gameObject.layer) == "Interactuable")
+            {
+                interactable = hit.collider.gameObject;
+                // print("Interactuable");
+            }
+            else
+            {
+                interactable = null;
+            }
 
             switch (currentMode)
             {
@@ -74,13 +87,23 @@ public class ClickMovement : MonoBehaviour
                 case MovementMode.ClickToMove_2D:
                     nextPosition.x = hit.point.x;
                     break;
-                // case MovementMode.WASD_NOT_IMPLEMENTED:
-                //     return;
-                //     break;
             }
         }
     }
+    
 
+    void LeftClick(InputAction.CallbackContext ctx)
+    {
+        velocity = walkSpeed;
+        MoveTo();
+    }
+
+    void RightClick(InputAction.CallbackContext ctx)
+    {
+        velocity = runSpeed;
+        MoveTo();
+    }
+    
     // Update is called once per frame
     void Update()
     {
@@ -90,6 +113,20 @@ public class ClickMovement : MonoBehaviour
         {
             Vector3 moveTowards = Vector3.MoveTowards(transform.position, nextPosition, velocity * Time.deltaTime);
             _controller.Move(moveTowards - transform.position);
+        }
+    }
+    
+    private void OnTriggerStay(Collider other)
+    {
+        if (interactable != null)
+        {
+            Interactable colision = other.GetComponentInParent<Interactable>();
+            if (colision && interactable == other.gameObject)
+            {
+                colision.Interact();
+                interactable = null;
+                
+            }
         }
     }
 }
