@@ -1,9 +1,5 @@
-using System;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
-using UnityEngine.UI;
 
 public class Door:MonoBehaviour
 {
@@ -20,9 +16,10 @@ public class Door:MonoBehaviour
 
     private void Awake()
     {
-        outline = GetComponentInParent<Interactable>().outline;
-        GetComponentInParent<Interactable>().InteractWithEntity += Interact;
+        inter = GetComponentInParent<Interactable>();
+        inter.InteractWithEntity += Interact;
         input.onValidateInput = (text, index, ch) => char.IsDigit(ch) ? ch : '\0';
+        outline = inter.outline;
     }
 
     private void Start()
@@ -48,7 +45,7 @@ public class Door:MonoBehaviour
 
     private void OnDestroy()
     {
-        GetComponentInParent<Interactable>().InteractWithEntity -= Interact;
+        inter.InteractWithEntity -= Interact;
     }
 
     public void Submit()
@@ -96,6 +93,7 @@ public class Door:MonoBehaviour
     {
         isLocked = false;
         outline.OutlineColor = Color.green;
+        gameObject.transform.parent.gameObject.SetActive(false);
     }
 
     public void InputNumber(int num)

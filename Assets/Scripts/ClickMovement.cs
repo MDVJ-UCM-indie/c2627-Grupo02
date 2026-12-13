@@ -71,7 +71,7 @@ public class ClickMovement : MonoBehaviour
             if (LayerMask.LayerToName(hit.collider.gameObject.layer) == "Interactuable")
             {
                 interactable = hit.collider.gameObject;
-                // print("Interactuable");
+                print("going towards "+interactable.name);
             }
             else
             {
@@ -94,12 +94,14 @@ public class ClickMovement : MonoBehaviour
 
     void LeftClick(InputAction.CallbackContext ctx)
     {
+        if (Interactable.blockInteraction) return;
         velocity = walkSpeed;
         MoveTo();
     }
 
     void RightClick(InputAction.CallbackContext ctx)
     {
+        if (Interactable.blockInteraction) return;
         velocity = runSpeed;
         MoveTo();
     }
@@ -118,11 +120,14 @@ public class ClickMovement : MonoBehaviour
     
     private void OnTriggerStay(Collider other)
     {
+        Debug.Log("entered trigger");
         if (interactable != null)
         {
+            Debug.Log("Interactable no es null");
             Interactable colision = other.GetComponentInParent<Interactable>();
-            if (colision && interactable == other.gameObject)
+            if (colision!=null && interactable == other.gameObject)
             {
+            Debug.Log("met " + colision.gameObject.name);
                 colision.Interact();
                 interactable = null;
                 

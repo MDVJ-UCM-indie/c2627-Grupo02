@@ -348,7 +348,7 @@ GameObject:
   - component: {fileID: 4648318792965204212}
   - component: {fileID: 4234129371173340934}
   - component: {fileID: 2066258643037317408}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -460,7 +460,7 @@ GameObject:
   - component: {fileID: 4988569310025292579}
   - component: {fileID: 1341587213899261701}
   - component: {fileID: 295519860744147548}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -507,9 +507,9 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

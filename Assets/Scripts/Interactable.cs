@@ -22,18 +22,18 @@ public class Interactable : MonoBehaviour
 
     private void OnMouseExit() => outline.enabled = false;
 
-    protected void Interact()
+    public void Interact()
     {
-        
+        InteractWithEntity?.Invoke();
         outline.OutlineColor = Color.purple;
     }
-
+/*
     private void OnMouseDown()
     {
         if (!blockInteraction)
         {
             Interact();
-            InteractWithEntity?.Invoke();
+            
         }
-    }
+    }*/
 }
