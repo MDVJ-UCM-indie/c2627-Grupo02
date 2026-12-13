@@ -73,9 +73,9 @@ public class Door:MonoBehaviour
     
     protected void Interact()
     {
-        Interactable.blockInteraction = true;
         if (isLocked)
         {
+            Interactable.blockInteraction = true;
             AskCode();
         }
         else
