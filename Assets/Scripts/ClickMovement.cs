@@ -120,10 +120,8 @@ public class ClickMovement : MonoBehaviour
     
     private void OnTriggerStay(Collider other)
     {
-        Debug.Log("entered trigger");
         if (interactable != null)
         {
-            Debug.Log("Interactable no es null");
             Interactable colision = other.GetComponentInParent<Interactable>();
             if (colision!=null && interactable == other.gameObject)
             {

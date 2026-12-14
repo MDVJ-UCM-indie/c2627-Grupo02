@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -10,11 +11,8 @@ public class Room : MonoBehaviour
 
     public float Width => size.x;
     public float Height => size.y;
-    // private void OnValidate()
-    // {
-    //     roomWidth = GetComponent<Collider>().bounds.size.x;
-    //     roomHeight = GetComponent<Collider>().bounds.size.y;
-    // }
+
+    private HashSet<Interactable> objectsInRoom = new HashSet<Interactable>();
 
     void Start()
     {
@@ -25,6 +23,33 @@ public class Room : MonoBehaviour
     void Update()
     {
         
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Interactable obj = other.gameObject.GetComponent<Interactable>();
+
+        if (obj!=null)
+        {
+            objectsInRoom.Add(obj);
+        }
+        Debug.Log($"{objectsInRoom.Count}: {string.Join(", ", objectsInRoom)}");
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        Interactable obj = other.gameObject.GetComponent<Interactable>();
+
+        if (obj!=null)
+        {
+            objectsInRoom.Remove(obj);
+        }
+        Debug.Log($"{objectsInRoom.Count}: {string.Join(", ", objectsInRoom)}");
+    }
+
+    public bool Contains(Interactable obj)
+    {
+        return objectsInRoom.Contains(obj);
     }
 
     void OnDrawGizmos()
