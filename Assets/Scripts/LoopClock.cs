@@ -41,7 +41,7 @@ public class LoopClock : MonoBehaviour
             if (horas < horaFinalLoop && lastMinute != minutos)
             {
                 lastMinute = minutos;
-                Debug.Log(string.Format("{0:00}:{1:00}:{2:00}", horas, minutos, segundos));
+                // Debug.Log(string.Format("{0:00}:{1:00}:{2:00}", horas, minutos, segundos));
             }
             else if (horas >= horaFinalLoop)
             {
