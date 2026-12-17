@@ -70,7 +70,7 @@ public class DialogueManager : MonoBehaviour
 
     public void StartDialogue(DialogueData dialogueData)
     {
-        Interactable.blockInteraction = true;
+        GameManager.PersistentGameManager.blockInteraction = true;
         currentDialogue = dialogueData;
         dialogueUI.SetActive(true);
         currentLineIndex = 0;
@@ -80,7 +80,7 @@ public class DialogueManager : MonoBehaviour
     public void EndDialogue()
     {
         dialogueUI.SetActive(false);
-        Interactable.blockInteraction = false;
+        GameManager.PersistentGameManager.blockInteraction = false;
         currentDialogue = null;
     }
 

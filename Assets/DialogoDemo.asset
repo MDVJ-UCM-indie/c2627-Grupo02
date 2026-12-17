@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6767d04d444e14464952caa4cc495420, type: 3}
+  m_Name: DialogoDemo
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  dialogueLines:
+  - characterName: NPC
+    dialogueText: Hola
+  - characterName: Player
+    dialogueText: Hola, necesito la clave de la puerta de arriba
+  - characterName: NPC
+    dialogueText: "\xBFY te crees que te la voy a dar as\xED como as\xED?"
+  - characterName: Player
+    dialogueText: "Ser\xEDa un bonito detalle"
+  - characterName: NPC
+    dialogueText: Bueno vale
+  - characterName: NPC
+    dialogueText: "La contrase\xF1a es 1234"
+  - characterName: Player
+    dialogueText: "No os hab\xE9is comido la cabeza eh"
