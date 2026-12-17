@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6767d04d444e14464952caa4cc495420, type: 3}
+  m_Name: NewDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  dialogueLines:
+  - characterName: Personaje
+    dialogueText: "Hola, qu\xE9 tal?"
+  - characterName: Npc
+    dialogueText: "Bien y t\xFA?\nEstoy realizando una prueba\nBastante jodida"
+  - characterName: Personaje
+    dialogueText: "Ah qu\xE9 bien! C\xF3mo va eso?\nBien o mal?\nY bueno, hay que
+      hacer lo mejor posible...\nte cabe duda de que va a quedar bien? bueno no lo
+      s\xE9, el tiempo lo dir\xE1 supongo...\nque vamos bien, hola hola hola\nadi\xF3s
+      adi\xF3s adi\xF3s"
