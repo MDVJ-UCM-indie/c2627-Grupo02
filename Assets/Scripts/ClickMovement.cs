@@ -27,7 +27,7 @@ public class ClickMovement : MonoBehaviour
     private LayerMask MascaraCapa;
 
     private RaycastHit hit;
-    private Vector3 nextPosition;
+    public Vector3 nextPosition;    //TODO: TEMPORAL,NO DEJAR ASI
     private Camera mainCamera;
     private CharacterController _controller;
     private GameObject interactable;
@@ -94,14 +94,14 @@ public class ClickMovement : MonoBehaviour
 
     void LeftClick(InputAction.CallbackContext ctx)
     {
-        if (Interactable.blockInteraction) return;
+        if (GameManager.PersistentGameManager.blockInteraction) return;
         velocity = walkSpeed;
         MoveTo();
     }
 
     void RightClick(InputAction.CallbackContext ctx)
     {
-        if (Interactable.blockInteraction) return;
+        if (GameManager.PersistentGameManager.blockInteraction) return;
         velocity = runSpeed;
         MoveTo();
     }

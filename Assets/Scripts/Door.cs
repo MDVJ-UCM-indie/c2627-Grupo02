@@ -58,7 +58,7 @@ public class Door:MonoBehaviour
             Debug.Log("puerta desbloqueada");
             gameObject.SetActive(false);
             Open();
-            Interactable.blockInteraction = false;
+            GameManager.PersistentGameManager.blockInteraction = false;
         }
         else
         {
@@ -72,7 +72,7 @@ public class Door:MonoBehaviour
     {
         if (isLocked)
         {
-            Interactable.blockInteraction = true;
+            GameManager.PersistentGameManager.blockInteraction = true;
             AskCode();
         }
         else

@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 
 public class Interactable : MonoBehaviour
 {
-    public static bool blockInteraction = false;
     [SerializeField] public Outline outline;
 
     public Action InteractWithEntity;
@@ -16,7 +15,7 @@ public class Interactable : MonoBehaviour
 
     private void OnMouseEnter()
     {
-        if(!blockInteraction)
+        if(!GameManager.PersistentGameManager.blockInteraction)
             outline.enabled = true;
     }
 

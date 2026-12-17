@@ -1,4 +1,4 @@
-using System;
+    using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -9,8 +9,15 @@ public class GameManager : MonoBehaviour
     private LoopClock reloj;
     [SerializeField] private InputActionReference resetAction;
     [SerializeField] private int loopCount;
-
+    
+    //TODO: POCHEDUMBRE, TEMPORAL NO DEJAR
+    public GameObject player;
+    
+    
     public static GameManager PersistentGameManager;
+    
+    
+    public bool blockInteraction = false;   
 
     private void Awake()
     {
