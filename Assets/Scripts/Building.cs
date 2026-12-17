@@ -46,7 +46,7 @@ public class Building : MonoBehaviour
                 #if UNITY_EDITOR
                     Room instance = (Room)UnityEditor.PrefabUtility.InstantiatePrefab(currentRoom, transform);
                 #else
-                    Room instance = Instantiate(roomPrefab, transform);
+                    Room instance = Instantiate(currentRoom, transform);
                 #endif
                 currentLength += currentRoom.Width / 2f;
                 Debug.Log($"{currentRoom.name}: width = {currentRoom.Width}");

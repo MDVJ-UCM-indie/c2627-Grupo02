@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
             PersistentGameManager = this;
             DontDestroyOnLoad(gameObject);
             SearchClock();
+            
         }
         else
         {
@@ -34,6 +35,8 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+        
+        
     }
 
     private void OnEnable()
@@ -49,6 +52,8 @@ public class GameManager : MonoBehaviour
         SceneManager.sceneLoaded += WhenLoadScene;
         
         Debug.Log("Enabled"+ GetEntityId());
+        
+        
     }
 
     private void OnDisable()
@@ -83,6 +88,7 @@ public class GameManager : MonoBehaviour
     private void SearchClock()
     {
         reloj = FindAnyObjectByType<LoopClock>();
+        player = FindAnyObjectByType<ClickMovement>().gameObject;   //TODO: quitar esta chapuza
 
         if (reloj != null)
         {
@@ -100,5 +106,6 @@ public class GameManager : MonoBehaviour
     private void ResetGame(InputAction.CallbackContext ctx)
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        
     }
 }
