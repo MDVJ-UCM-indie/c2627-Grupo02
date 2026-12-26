@@ -113,13 +113,10 @@ public class Door:MonoBehaviour
         if(currentInput.Length==4) Submit();
         Debug.Log("Después: " + currentInput);
     }
-    
-    private void InputText(UnityEngine.Object o)
-    {/*
-        if (o != input) return;
-        currentInput = input.text;
-        if (currentInput.Length >= 4) return;
-        if(currentInput.Length==4) Submit();
-        Debug.Log(currentInput);*/
+
+    public void Return()
+    {
+        GameManager.PersistentGameManager.blockInteraction = false;
+        gameObject.SetActive(false);
     }
 }

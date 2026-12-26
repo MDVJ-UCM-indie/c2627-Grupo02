@@ -707,20 +707,33 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8195607692883076916, guid: f919ba140f9594e8f8f162d7281d58be, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6796971347553392250, guid: f919ba140f9594e8f8f162d7281d58be, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1730962167}
-    - targetCorrespondingSourceObject: {fileID: 6796971347553392250, guid: f919ba140f9594e8f8f162d7281d58be, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1730962166}
-    - targetCorrespondingSourceObject: {fileID: 6796971347553392250, guid: f919ba140f9594e8f8f162d7281d58be, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1730962172}
+      addedObject: {fileID: 370567833}
   m_SourcePrefab: {fileID: 100100000, guid: f919ba140f9594e8f8f162d7281d58be, type: 3}
+--- !u!1 &370567832 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6796971347553392250, guid: f919ba140f9594e8f8f162d7281d58be, type: 3}
+  m_PrefabInstance: {fileID: 370567831}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &370567833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370567832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae541e71e78774a90ad5d856bd708ce0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC
+  dialogue: {fileID: 11400000, guid: 52e79b9539e715549a65a13d4f606d41, type: 2}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1363,55 +1376,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7763339806960987407, guid: 99a76b8893a4e7c40a248304dc413094, type: 3}
   m_PrefabInstance: {fileID: 214478460}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1730962165 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6796971347553392250, guid: f919ba140f9594e8f8f162d7281d58be, type: 3}
-  m_PrefabInstance: {fileID: 370567831}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1730962166
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1730962165}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae541e71e78774a90ad5d856bd708ce0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NPC
-  dialogue: {fileID: 11400000, guid: 52e79b9539e715549a65a13d4f606d41, type: 2}
---- !u!114 &1730962167
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1730962165}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 0
-  outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!114 &1730962172
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1730962165}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e8db2ea0736a4a4793704b5c16b4b64, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  outline: {fileID: 1730962167}
 --- !u!1 &1785080104 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6535786864396611141, guid: 88e5755009cecef43b90c8b10485e249, type: 3}
