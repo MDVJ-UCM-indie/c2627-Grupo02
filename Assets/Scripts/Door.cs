@@ -52,19 +52,13 @@ public class Door:MonoBehaviour
     {
         string entered = currentInput.Replace("\u200B", "").Trim();
         string expected = code.Replace("\u200B", "").Trim();
-        Debug.Log($"-{entered}- ({entered.Length}), -{expected}- ({expected.Length})");
         if (entered == expected)
         {
-            Debug.Log("puerta desbloqueada");
-            gameObject.SetActive(false);
-            Open();
-            GameManager.PersistentGameManager.blockInteraction = false;
+            StartCoroutine(Open());
         }
         else
         {
-            Debug.Log("Contraseña incorrecta");
-            currentInput = ""; 
-            input.SetTextWithoutNotify(currentInput);
+            StartCoroutine(Reject());
         }
     }
     
@@ -89,17 +83,39 @@ public class Door:MonoBehaviour
         input.ActivateInputField();
     }
 
-    private void Open()
+    private System.Collections.IEnumerator Open()
     {
+        input.interactable = false;
+        input.targetGraphic.color = Color.lightGreen;
+        input.SetTextWithoutNotify("Correcto");
+            
+        yield return new WaitForSeconds(2f);
+        
+        GameManager.PersistentGameManager.blockInteraction = false;
+        
         isLocked = false;
         outline.OutlineColor = Color.green;
         gameObject.transform.parent.gameObject.SetActive(false);
+        gameObject.SetActive(false);
+    }
+    
+    private System.Collections.IEnumerator Reject()
+    {
+        currentInput = ""; 
+        input.SetTextWithoutNotify("Error");
+        input.targetGraphic.color = Color.pink;
+        input.interactable = false;
+            
+        yield return new WaitForSeconds(2f);
+
+        input.interactable = true;
+        input.SetTextWithoutNotify("");
+        input.targetGraphic.color = Color.white;
     }
 
     public void InputNumber(int num)
     {
-        Debug.Log("Antes: " + currentInput);
-        Debug.Log(num);
+        input.targetGraphic.color = Color.white;
         if (num == -1)
         {
             if (currentInput.Length == 0) return;
@@ -111,7 +127,6 @@ public class Door:MonoBehaviour
         currentInput += num;
         input.SetTextWithoutNotify(currentInput);
         if(currentInput.Length==4) Submit();
-        Debug.Log("Después: " + currentInput);
     }
 
     public void Return()
