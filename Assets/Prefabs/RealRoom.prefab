@@ -810,6 +810,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
   size: {x: 7, y: 3}
+  exits:
+    up: {fileID: 0}
+    down: {fileID: 0}
+    left: {fileID: 506247916589707626}
+    right: {fileID: 0}
 --- !u!1001 &7760624339957485841
 PrefabInstance:
   m_ObjectHideFlags: 0

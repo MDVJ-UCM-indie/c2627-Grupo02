@@ -3,11 +3,25 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
+[Serializable]
+public class Exits
+{
+    public Interactable up;
+    public Interactable down;
+    public Interactable left;
+    public Interactable right;
+}
+
+
 [ExecuteAlways]     //para que se ejecute tanto en modo editar como modo juego
 public class Room : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private Vector2 size = new Vector2(7f, 3f);
+
+    [SerializeField] private Exits exits;
+    public Exits Exits=> exits;
+    
 
     public float Width => size.x;
     public float Height => size.y;
