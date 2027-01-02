@@ -11,7 +11,6 @@ public struct Node
 {
     public Room room;
     public HashSet<Vertex> exits;
-
 }
 
 public class Graph

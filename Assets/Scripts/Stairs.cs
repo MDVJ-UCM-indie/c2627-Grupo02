@@ -8,16 +8,16 @@ public class Stairs :MonoBehaviour
 
     private Outline outline;
 
-    private Vector3 TPCoord;
+    private Transform arrivalPoint;
 
-    [SerializeField] private Stairs other;
+    [SerializeField] public Stairs Other;
 
 
     private void Awake()
     {
         inter = GetComponentInParent<Interactable>();
         inter.InteractWithEntity += Interact;
-        TPCoord = gameObject.transform.position;
+        arrivalPoint = gameObject.transform;
     }
 
 
@@ -31,15 +31,9 @@ public class Stairs :MonoBehaviour
     
     protected void Interact()
     {
-        Debug.Log("Escaleras, "+other.TPCoord);
-        // GameManager.PersistentGameManager.player.transform.position = other.TPCoord;
+        if (Other == null) return;
         var player = GameManager.PersistentGameManager.player;
-        var cc = player.GetComponent<CharacterController>();
-
-        if (cc != null) cc.enabled = false;
-        player.transform.position = other.TPCoord;
-        player.GetComponent<ClickMovement>().nextPosition = other.TPCoord;
-        if (cc != null) cc.enabled = true;
+        player.GetComponent<ClickMovement>().Teleport(Other.arrivalPoint.position);
     }
 
 }

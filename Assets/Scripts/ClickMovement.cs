@@ -27,7 +27,7 @@ public class ClickMovement : MonoBehaviour
     private LayerMask MascaraCapa;
 
     private RaycastHit hit;
-    public Vector3 nextPosition;    //TODO: TEMPORAL,NO DEJAR ASI
+    private Vector3 nextPosition;    
     private Camera mainCamera;
     private CharacterController _controller;
     private GameObject interactable;
@@ -131,5 +131,13 @@ public class ClickMovement : MonoBehaviour
                 
             }
         }
+    }
+
+    public void Teleport(Vector3 destination)
+    {
+        _controller.enabled = false;
+        transform.position = destination;
+        nextPosition = destination;
+        _controller.enabled = true;
     }
 }

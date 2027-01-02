@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.LightTransport.PostProcessing;
 
 [Serializable]
 public struct Floor
@@ -91,6 +92,25 @@ public class Building : MonoBehaviour
                 Node roomNode = new Node();
                 roomNode.room = currentRoom;
                 roomNode.exits = new HashSet<Vertex>();
+
+                if (i > 0 && currentRoom.Exits.down)
+                {
+                    float x = currentRoom.Exits.down.transform.position.x;
+                    Room below = built[i - 1].rooms.Find(r => Mathf.Abs(x - r.transform.position.x) <= r.Width / 2f);
+
+                    if (below != null && below.Exits.up != null)
+                    {
+                        Interactable down = currentRoom.Exits.down;
+                        Interactable up = below.Exits.up;
+                        roomGraph.Connect(roomNode, roomGraph.getRoomNode(below), down, up);
+
+                        Stairs stairsDown = down.GetComponentInChildren<Stairs>(true);
+                        Stairs stairsUp = up.GetComponentInChildren<Stairs>(true);
+                        stairsDown.Other = stairsUp;
+                        stairsUp.Other = stairsDown;
+                    }
+                    else Debug.LogWarning($"{currentRoom.name}: su escalera de bajada no conecta", currentRoom);
+                }
                 //check only left and down
                 if (j>0&&(currentRoom.Exits.left != null || built[i].rooms[j - 1].Exits.right != null))//si no es la primera habitación y la anterior tiene salida a la derecha
                 {
